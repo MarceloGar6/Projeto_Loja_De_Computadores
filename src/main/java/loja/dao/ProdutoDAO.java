@@ -62,12 +62,14 @@ public class ProdutoDAO {
     }
 
     /** Trava a linha do produto até o fim da transação: evita que duas vendas usem o mesmo estoque. */
+
     public Optional<Produto> buscarParaAtualizar(Connection c, int id) throws SQLException {
-        try (PreparedStatement ps = c.prepareStatement(BASE + "WHERE p.id = ? FOR UPDATE OF p")) {
+        try (PreparedStatement ps = c.prepareStatement(BASE + "WHERE p.id = ? FOR UPDATE")) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) { return rs.next() ? Optional.of(mapear(rs)) : Optional.empty(); }
         }
     }
+
 
     public boolean existeCodigo(Connection c, String codigo, int ignorarId) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM produtos WHERE codigo = ? AND id <> ?")) {
